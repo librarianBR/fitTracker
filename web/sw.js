@@ -1,5 +1,5 @@
 // Aumente a versão a cada publicação para os aparelhos receberem os arquivos novos.
-const CACHE = 'fitmonjaro-v10';
+const CACHE = 'fitmonjaro-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './editor.js',
   './icons.js',
   './db.js',
+  './aviso.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -28,10 +29,11 @@ self.addEventListener('message', (event) => {
   if (event.data === 'skipWaiting') self.skipWaiting();
 });
 
+// Apaga só as versões antigas deste app: outros apps dividem o mesmo domínio.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('fitmonjaro-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

@@ -1,3 +1,4 @@
+import { noticeCard } from './aviso.js';
 import { applyOps, openDb, readAll } from './db.js';
 import { editorActions, editorImporters, editorView, initEditor } from './editor.js';
 import { icon } from './icons.js';
@@ -607,6 +608,7 @@ function settingsView() {
       ${appVersion ? `<p class="muted">Versão ${esc(appVersion)}</p>` : ''}
       <button type="button" class="ghost" data-a="update-check">${icon('restore')} Verificar atualização</button>
     </section>
+    ${noticeCard()}
     <details class="card"><summary>${icon('trash')} Apagar dados</summary>
       <p class="muted">Remove tudo deste aparelho, inclusive os planos em elaboração. As cópias em Downloads continuam lá.</p>
       <button class="danger" data-a="wipe">Apagar todos os dados</button>

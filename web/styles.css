@@ -410,3 +410,8 @@ label small { display: block; font-weight: 400; margin-top: 4px; }
 #update:not([hidden]) { align-items: center; background: var(--accent); color: var(--on-accent); display: flex; font-weight: 600; gap: 12px; padding: 8px 16px; position: sticky; top: 0; z-index: 20; }
 #update span { flex: 1; }
 #update button { background: var(--on-accent); color: var(--accent); flex: none; min-height: 44px; width: auto; }
+
+/* ---------- Aviso de teste de conceito ---------- */
+#aviso { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; color: var(--text); max-height: calc(100dvh - 24px); max-width: 520px; overflow: auto; padding: 18px; width: calc(100vw - 24px); }
+#aviso::backdrop { background: rgb(0 0 0 / .7); }
+#aviso h2 { font-size: 1.2rem; margin: 0 0 10px; }
