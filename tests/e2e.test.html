@@ -10,7 +10,7 @@
 import { addDays, diffRecords, fromRecords, mondayOf, toISO, toRecords } from '../web/logic.js';
 import { applyOps, deleteDb, openDb, readAll } from '../web/db.js';
 
-const LEGACY_KEY = 'fitmonjaro.v2';
+const LEGACY_KEY = 'fittracker.v2';
 const out = document.getElementById('out');
 const frame = document.getElementById('app');
 const results = [];
@@ -214,7 +214,7 @@ async function flow() {
   ok('treino concluído', (await logs())['w1-Seg'].status === 'feito');
   ok('cópia salva sozinha ao concluir', JSON.parse(autoFile).sessions[planId]['w1-Seg'].status === 'feito');
   const fileName = (await data()).lastBackup.file;
-  ok('nome da cópia com data e hora', new RegExp(`^fitmonjaro-${today}-\\d{4}\\.json$`).test(fileName));
+  ok('nome da cópia com data e hora', new RegExp(`^fittracker-${today}-\\d{4}\\.json$`).test(fileName));
   ok('abre a tela de conclusão', frame.contentWindow.location.hash === '#/concluido/w1-Seg');
   const done = text();
   ok('conclusão resume o treino', done.includes('Treino concluído') && done.includes('3 série(s)') && done.includes('dor 3/10'));

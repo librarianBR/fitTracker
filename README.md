@@ -1,4 +1,4 @@
-# fitMonjaro
+# fitTracker
 
 > [!WARNING]
 > **Teste de conceito: não use a sério.** Este é um experimento pessoal de programação. Não deve ser usado para cuidar da saúde nem para tomar decisões sobre ela. Os treinos, as medidas, os registros de medicação e os cálculos podem estar errados ou incompletos. O app não prescreve exercício, medicamento nem dose.
@@ -7,7 +7,7 @@
 
 App Android instalável (PWA) para acompanhar um plano de treino: mostra o que fazer em cada dia, registra a execução e guarda a evolução física ao longo do tempo.
 
-Funciona offline, sem conta nem servidor. Há um perfil por aparelho, e os dados ficam só nele. O app não traz nenhum plano: no primeiro uso, escolha o arquivo `.json` do seu plano. O app salva sozinho uma cópia em **Downloads** (`fitmonjaro-AAAA-MM-DD-HHMM.json`) ao concluir um treino ou salvar uma medição; para restaurar, use **Perfil › Recuperar backup**. O app não substitui orientação médica.
+Funciona offline, sem conta nem servidor. Há um perfil por aparelho, e os dados ficam só nele. O app não traz nenhum plano: no primeiro uso, escolha o arquivo `.json` do seu plano. O app salva sozinho uma cópia em **Downloads** (`fittracker-AAAA-MM-DD-HHMM.json`) ao concluir um treino ou salvar uma medição; para restaurar, use **Perfil › Recuperar backup**. O app não substitui orientação médica.
 
 ## Estrutura
 

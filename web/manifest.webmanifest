@@ -1,6 +1,6 @@
 {
-  "name": "fitMonjaro",
-  "short_name": "fitMonjaro",
+  "name": "fitTracker",
+  "short_name": "fitTracker",
   "description": "Registro de treino, peso e bioimpedância.",
   "lang": "pt-BR",
   "id": "./",

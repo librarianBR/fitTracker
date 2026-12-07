@@ -1,6 +1,6 @@
 // Acesso ao IndexedDB. Cada parte do estado vira um registro (ver toRecords em logic.js).
 
-const NAME = 'fitmonjaro';
+const NAME = 'fittracker';
 const VERSION = 2; // 2: rascunhos do editor de planos.
 export const STORES = ['meta', 'plans', 'sessions', 'measurements', 'injections', 'daily', 'drafts'];
 

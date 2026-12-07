@@ -10,7 +10,7 @@ import {
 
 // Diário de gravação: cópia síncrona do estado até o IndexedDB confirmar. Usa a mesma chave do
 // armazenamento antigo, então dados de versões anteriores são migrados pelo mesmo caminho.
-const JOURNAL_KEY = 'fitmonjaro.v2';
+const JOURNAL_KEY = 'fittracker.v2';
 const STATUS = {
   feito: { label: 'Feito', icon: 'check' },
   leve: { label: 'Leve', icon: 'half' },
@@ -697,7 +697,7 @@ function tickRest() {
 function autoBackup() {
   try {
     const now = new Date();
-    const file = `fitmonjaro-${today()}-${hhmm(now).replace(':', '')}.json`;
+    const file = `fittracker-${today()}-${hhmm(now).replace(':', '')}.json`;
     state.lastBackup = { file, at: now.toISOString() };
     download(file, JSON.stringify(state, null, 2));
   } catch {
@@ -913,7 +913,7 @@ const actions = {
   },
   'retry-load'() { location.reload(); },
   'save-raw'() {
-    download(`fitmonjaro-dados-${today()}-${hhmm(new Date()).replace(':', '')}.json`, JSON.stringify(fromRecords(confirmed), null, 2));
+    download(`fittracker-dados-${today()}-${hhmm(new Date()).replace(':', '')}.json`, JSON.stringify(fromRecords(confirmed), null, 2));
     toast('Cópia salva em Downloads');
   },
   async 'update-check'() {
@@ -1042,7 +1042,7 @@ async function setupUpdates() {
   if (!('serviceWorker' in navigator)) return;
   try {
     // Com outra versão baixada, a mais antiga é a que está em uso.
-    const versions = (await caches.keys()).map((k) => Number(k.match(/^fitmonjaro-v(\d+)$/)?.[1])).filter(Boolean);
+    const versions = (await caches.keys()).map((k) => Number(k.match(/^fittracker-v(\d+)$/)?.[1])).filter(Boolean);
     if (versions.length) appVersion = String(Math.min(...versions));
     swReg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
   } catch {
